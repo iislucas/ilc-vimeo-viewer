@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": "dist/ilc-showcase-viewer/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "functions/scripts/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/getVimeoShowcaseVideos",
+        "function": "getVimeoShowcaseVideos"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  }
+}

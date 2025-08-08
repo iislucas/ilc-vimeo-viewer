@@ -1,0 +1,40 @@
+<div class="video-showcase-container">
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="filterVideos()"
+      placeholder="Search by title or date..."
+    />
+  </div>
+
+  <div class="video-grid">
+    <div
+      *ngFor="let video of filteredVideos"
+      class="video-item"
+      (click)="selectVideo(video)"
+    >
+      <img [src]="video.pictures.base_link" [alt]="video.name" />
+      <div class="video-info">
+        <h3>{{ video.name }}</h3>
+        <p>{{ video.created_time | date : "mediumDate" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="selectedVideo"
+    class="video-player-overlay"
+    (click)="closePlayer()"
+  >
+    <div class="video-player-container" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closePlayer()">X</button>
+      <iframe
+        [src]="getSafeVideoUrl(selectedVideo)"
+        frameborder="0"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</div>
